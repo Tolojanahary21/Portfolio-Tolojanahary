@@ -5,9 +5,11 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 import Image from "next/image";
 import { useLanguage } from "@/src/components/layout/LanguageContext";
+import { motion, useReducedMotion } from "motion/react";
 
 export default function Hero() {
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const fr = language === "fr";
   const socials = [
     { label: "GitHub", href: "https://github.com/Tolojanahary21", icon: FaGithub },
@@ -15,7 +17,7 @@ export default function Hero() {
     { label: "Email", href: "mailto:tolojanaharyandriatahiana@gmail.com", icon: SiGmail },
   ];
 
-  return <section id="accueil" className="hero-section">
+  return <motion.section id="accueil" className="hero-section" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }}>
     <div className="hero-name-wrap"><span className="hero-index">PORTFOLIO · 2026</span><h1 className="hero-name"><span>TOLOJANAHARY</span><strong>STEPHAN</strong></h1></div>
     <Image className="hero-portrait" src="/Profile.png" alt="Tolojanahary Stephan" width={420} height={520} priority sizes="(max-width: 700px) 190px, 310px" />
     <div className="hero-intro-row">
@@ -32,5 +34,5 @@ export default function Hero() {
       </div>
     </div>
     <a className="hero-scroll" href="#projets"><ArrowDown size={14} />{fr ? "DÉFILER POUR EXPLORER" : "SCROLL TO EXPLORE"}</a>
-  </section>;
+  </motion.section>;
 }

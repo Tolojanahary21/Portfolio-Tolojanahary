@@ -10,6 +10,7 @@ import { ArrowUpRight, Mail, Send, Loader2, Check, X } from "lucide-react";
 import ContactsBackground from "./ContactsBackground";
 import { useLanguage } from "@/src/components/layout/LanguageContext";
 import { validateContactForm, type ContactFormErrors } from "./validateContactForm";
+import { motion, useReducedMotion } from "motion/react";
 
 const socials = [
   {
@@ -31,6 +32,7 @@ const socials = [
 
 export default function Contact() {
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const isFrench = language === "fr";
   // ─────────────────────────────────────────────
   // Formspree
@@ -130,10 +132,14 @@ export default function Contact() {
   };
 
   return (
-    <section
+    <motion.section
       ref={sectionRef}
       id="contact"
       className="contact-section relative min-h-screen overflow-hidden px-6 py-24 text-white"
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.65, ease: "easeOut" }}
     >
       <ContactsBackground isVisible={isVisible} />
 
@@ -352,7 +358,7 @@ export default function Contact() {
           </form>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
  

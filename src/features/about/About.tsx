@@ -2,12 +2,14 @@
 
 import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from "lucide-react";
 import { useLanguage } from "@/src/components/layout/LanguageContext";
+import { motion, useReducedMotion } from "motion/react";
 
 export default function About() {
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const fr = language === "fr";
   return (
-    <section id="apropos" className="editorial-section about-section">
+    <motion.section id="apropos" className="editorial-section about-section" initial={reduceMotion ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.65, ease: "easeOut" }}>
       <div className="page-width about-grid">
         <div className="section-intro"><span className="section-kicker">01 / {fr ? "À PROPOS" : "ABOUT"}</span><h2>{fr ? <>Des idées claires.<br /><em>Des solutions utiles.</em></> : <>Clear thinking.<br /><em>Useful solutions.</em></>}</h2></div>
         <div className="about-content">
@@ -24,6 +26,6 @@ export default function About() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

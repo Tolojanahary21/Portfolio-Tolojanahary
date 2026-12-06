@@ -3,6 +3,7 @@
 import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/src/components/layout/LanguageContext";
+import { motion, useReducedMotion } from "motion/react";
 
 const experience = [
   { type: "academic", title: "Master 1 — Informatique Générale", institution: "ENI · École Nationale d’Informatique", period: "2026 — En cours", description: "Poursuite de mes études en Informatique Générale à l’École Nationale d’Informatique.", tags: ["Computer Science", "Software Engineering"] },
@@ -26,10 +27,11 @@ const copy: Record<string, string> = {
 
 export default function Formations() {
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const fr = language === "fr";
   const translate = (text: string) => fr ? text : (copy[text] ?? text);
 
-  return <section id="formations" className="content-section experience-section">
+  return <motion.section id="formations" className="content-section experience-section" initial={reduceMotion ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: "easeOut" }}>
     <div className="experience-panel">
       <div className="experience-panel-heading">
         <div><p className="section-overline">/ {fr ? "EXPÉRIENCE" : "EXPERIENCE"}</p><h2>{fr ? <>Un parcours<br /><span>en mouvement.</span></> : <>A path of<br /><span>continuous growth.</span></>}</h2></div>
@@ -49,5 +51,5 @@ export default function Formations() {
       </div>
       <a className="experience-cta" href="#contact">{fr ? "Discutons d’une collaboration" : "Let’s discuss working together"}<ArrowUpRight size={14} /></a>
     </div>
-  </section>;
+  </motion.section>;
 }

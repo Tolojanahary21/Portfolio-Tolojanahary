@@ -6,9 +6,11 @@ import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { projects } from "@/src/features/data/projects";
 import { useLanguage } from "@/src/components/layout/LanguageContext";
+import { motion, useReducedMotion } from "motion/react";
 
 export default function Projects() {
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const [showMore, setShowMore] = useState(false);
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const fr = language === "fr";
@@ -90,7 +92,7 @@ export default function Projects() {
     });
 
   return (
-    <section id="projets" className="content-section projects-section">
+    <motion.section id="projets" className="content-section projects-section" initial={reduceMotion ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.65, ease: "easeOut" }}>
       <div className="section-heading projects-heading">
         <div>
           <p className="section-overline">/ {fr ? "TRAVAUX SÉLECTIONNÉS" : "SELECTED WORK"}</p>
@@ -172,6 +174,6 @@ export default function Projects() {
           </div>
         );
       })()}
-    </section>
+    </motion.section>
   );
 }
